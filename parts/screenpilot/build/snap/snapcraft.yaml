@@ -1,0 +1,79 @@
+name: screenpilot
+base: core24
+version: "0.1.1"
+summary: Quick display mode switcher for Linux desktops
+description: |
+  ScreenPilot is a lightweight display mode controller for Linux.
+  It provides one-click modes for:
+  - PC Screen Only
+  - Duplicate
+  - Extend
+  - Second Screen Only
+  - Selected Screen Only
+grade: stable
+confinement: strict
+
+apps:
+  screenpilot:
+    command: bin/launch-screenpilot
+    desktop: meta/gui/screenpilot.desktop
+    plugs:
+      - desktop
+      - desktop-legacy
+      - opengl
+      - wayland
+      - x11
+
+parts:
+  screenpilot:
+    plugin: nil
+    source: .
+    build-packages:
+      - python3-venv
+    stage-packages:
+      - x11-xserver-utils
+      - libegl1
+      - libfontconfig1
+      - libgl1
+      - libopengl0
+      - libx11-xcb1
+      - libxcb-cursor0
+      - libxcb-icccm4
+      - libxcb-image0
+      - libxcb-keysyms1
+      - libxcb-render-util0
+      - libxcb-shape0
+      - libxcb-xinerama0
+      - libxcb-xkb1
+      - libwayland-cursor0
+      - libwayland-egl1
+      - libwayland-server0
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+    override-build: |
+      set -eux
+
+      python3 -m venv "$CRAFT_PART_INSTALL/venv"
+      "$CRAFT_PART_INSTALL/venv/bin/pip" install --upgrade pip
+      "$CRAFT_PART_INSTALL/venv/bin/pip" install PySide6-Essentials
+
+      # Keep only runtime-relevant Qt payload for a QWidget app.
+      PY_SITE_DIR="$CRAFT_PART_INSTALL/venv/lib/python3.12/site-packages"
+      PYSIDE_DIR="$PY_SITE_DIR/PySide6"
+      rm -rf "$PYSIDE_DIR/Qt/plugins/designer"
+      rm -rf "$PYSIDE_DIR/Qt/plugins/platforminputcontexts"
+      rm -rf "$PYSIDE_DIR/Qt/plugins/platformthemes"
+      rm -rf "$PYSIDE_DIR/Qt/qml"
+      rm -f "$PYSIDE_DIR/Qt/plugins/imageformats/libqpdf.so"
+      rm -f "$PYSIDE_DIR/Qt/plugins/imageformats/libqtiff.so"
+
+      install -Dm644 "$CRAFT_PART_SRC/main.py" "$CRAFT_PART_INSTALL/main.py"
+      install -Dm755 \
+        "$CRAFT_PART_SRC/snap/local/launch-screenpilot" \
+        "$CRAFT_PART_INSTALL/bin/launch-screenpilot"
+      install -Dm644 \
+        "$CRAFT_PART_SRC/snap/gui/screenpilot.desktop" \
+        "$CRAFT_PART_INSTALL/meta/gui/screenpilot.desktop"
+      install -Dm644 \
+        "$CRAFT_PART_SRC/snap/gui/screenpilot.svg" \
+        "$CRAFT_PART_INSTALL/meta/gui/screenpilot.svg"

@@ -1,0 +1,28 @@
+name: screenpilot
+version: 0.1.1
+summary: Quick display mode switcher for Linux desktops
+description: |
+  ScreenPilot is a lightweight display mode controller for Linux.
+  It provides one-click modes for:
+  - PC Screen Only
+  - Duplicate
+  - Extend
+  - Second Screen Only
+  - Selected Screen Only
+architectures:
+- amd64
+base: core24
+apps:
+  screenpilot:
+    command: bin/launch-screenpilot
+    plugs:
+    - desktop
+    - desktop-legacy
+    - opengl
+    - wayland
+    - x11
+confinement: strict
+grade: stable
+environment:
+  LD_LIBRARY_PATH: ${SNAP_LIBRARY_PATH}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}:$SNAP/usr/lib:$SNAP/usr/lib/x86_64-linux-gnu
+  PATH: $SNAP/usr/sbin:$SNAP/usr/bin:$SNAP/sbin:$SNAP/bin:$PATH

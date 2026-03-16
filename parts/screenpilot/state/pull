@@ -1,0 +1,167 @@
+assets:
+  source-details: null
+  stage-packages:
+  - cpp-13-x86-64-linux-gnu=13.3.0-6ubuntu2~24.04
+  - cpp-13=13.3.0-6ubuntu2~24.04
+  - cpp-x86-64-linux-gnu=4:13.2.0-7ubuntu1
+  - cpp=4:13.2.0-7ubuntu1
+  - fontconfig-config=2.15.0-1.1ubuntu2
+  - fonts-dejavu-core=2.37-8
+  - fonts-dejavu-mono=2.37-8
+  - gcc-13-base=13.3.0-6ubuntu2~24.04
+  - libdrm-amdgpu1=2.4.125-1ubuntu0.1~24.04.1
+  - libdrm-intel1=2.4.125-1ubuntu0.1~24.04.1
+  - libegl-mesa0=25.2.8-0ubuntu0.24.04.1
+  - libegl1=1.7.0-1build1
+  - libfontconfig1=2.15.0-1.1ubuntu2
+  - libgbm1=25.2.8-0ubuntu0.24.04.1
+  - libgl1-mesa-dri=25.2.8-0ubuntu0.24.04.1
+  - libgl1=1.7.0-1build1
+  - libglvnd0=1.7.0-1build1
+  - libglx-mesa0=25.2.8-0ubuntu0.24.04.1
+  - libglx0=1.7.0-1build1
+  - libice6=2:1.0.10-1build3
+  - libicu74=74.2-1ubuntu3.1
+  - libisl23=0.26-3build1.1
+  - libllvm20=1:20.1.2-0ubuntu1~24.04.2
+  - libmpc3=1.3.1-1build1.1
+  - libmpfr6=4.2.1-1build1.1
+  - libopengl0=1.7.0-1build1
+  - libsensors-config=1:3.6.0-9build1
+  - libsensors5=1:3.6.0-9build1
+  - libsm6=2:1.2.3-1build3
+  - libvulkan1=1.3.275.0-1build1
+  - libwayland-client0=1.22.0-2.1build1
+  - libwayland-cursor0=1.22.0-2.1build1
+  - libwayland-egl1=1.22.0-2.1build1
+  - libwayland-server0=1.22.0-2.1build1
+  - libx11-6=2:1.8.7-1build1
+  - libx11-data=2:1.8.7-1build1
+  - libx11-xcb1=2:1.8.7-1build1
+  - libxau6=1:1.0.9-1build6
+  - libxaw7=2:1.0.14-1build2
+  - libxcb-cursor0=0.1.4-1build1
+  - libxcb-dri3-0=1.15-1ubuntu2
+  - libxcb-glx0=1.15-1ubuntu2
+  - libxcb-icccm4=0.4.1-1.1build3
+  - libxcb-image0=0.4.0-2build1
+  - libxcb-keysyms1=0.4.0-1build4
+  - libxcb-present0=1.15-1ubuntu2
+  - libxcb-randr0=1.15-1ubuntu2
+  - libxcb-render-util0=0.3.9-1build4
+  - libxcb-render0=1.15-1ubuntu2
+  - libxcb-shape0=1.15-1ubuntu2
+  - libxcb-shm0=1.15-1ubuntu2
+  - libxcb-sync1=1.15-1ubuntu2
+  - libxcb-util1=0.4.0-1build3
+  - libxcb-xfixes0=1.15-1ubuntu2
+  - libxcb-xinerama0=1.15-1ubuntu2
+  - libxcb-xkb1=1.15-1ubuntu2
+  - libxcb1=1.15-1ubuntu2
+  - libxcursor1=1:1.2.1-1build1
+  - libxdmcp6=1:1.1.3-0ubuntu6
+  - libxext6=2:1.3.4-1build2
+  - libxfixes3=1:6.0.0-2build1
+  - libxi6=2:1.8.1-1build1
+  - libxkbcommon-x11-0=1.6.0-1build1
+  - libxkbcommon0=1.6.0-1build1
+  - libxml2=2.9.14+dfsg-1.3ubuntu3.7
+  - libxmu6=2:1.1.3-3build2
+  - libxmuu1=2:1.1.3-3build2
+  - libxpm4=1:3.5.17-1build2
+  - libxrandr2=2:1.5.2-2build1
+  - libxrender1=1:0.9.10-1.1build1
+  - libxshmfence1=1.3-1build5
+  - libxt6t64=1:1.2.1-1.2build1
+  - libxxf86vm1=1:1.1.4-1build4
+  - lsb-base=11.6
+  - mesa-libgallium=25.2.8-0ubuntu0.24.04.1
+  - x11-common=1:7.7+23ubuntu3
+  - x11-xserver-utils=7.7+10build2
+  stage-snaps: null
+directories: !!set {}
+files: !!set {}
+outdated_dirs:
+- .idea
+- __pycache__
+- snap
+outdated_files:
+- README.md
+- main.py
+part_properties:
+  after: []
+  build-attributes: []
+  build-environment: []
+  build-packages:
+  - python3-venv
+  build-snaps: []
+  disable-parallel: false
+  organize: {}
+  overlay:
+  - '*'
+  overlay-packages: []
+  overlay-script: null
+  override-build: "set -eux\n\npython3 -m venv \"$CRAFT_PART_INSTALL/venv\"\n\"$CRAFT_PART_INSTALL/venv/bin/pip\"\
+    \ install --upgrade pip\n\"$CRAFT_PART_INSTALL/venv/bin/pip\" install PySide6-Essentials\n\
+    \ninstall -Dm644 \"$CRAFT_PART_SRC/main.py\" \"$CRAFT_PART_INSTALL/main.py\"\n\
+    install -Dm755 \\\n  \"$CRAFT_PART_SRC/snap/local/launch-screenpilot\" \\\n  \"\
+    $CRAFT_PART_INSTALL/bin/launch-screenpilot\"\ninstall -Dm644 \\\n  \"$CRAFT_PART_SRC/snap/gui/screenpilot.desktop\"\
+    \ \\\n  \"$CRAFT_PART_INSTALL/meta/gui/screenpilot.desktop\"\ninstall -Dm644 \\\
+    \n  \"$CRAFT_PART_SRC/snap/gui/screenpilot.svg\" \\\n  \"$CRAFT_PART_INSTALL/meta/gui/screenpilot.svg\"\
+    \n"
+  override-prime: null
+  override-pull: null
+  override-stage: null
+  permissions: []
+  plugin: nil
+  prime:
+  - '*'
+  source: .
+  source-branch: ''
+  source-channel: null
+  source-checksum: ''
+  source-commit: ''
+  source-depth: 0
+  source-subdir: ''
+  source-submodules: null
+  source-tag: ''
+  source-type: ''
+  stage:
+  - '*'
+  stage-packages:
+  - x11-xserver-utils
+  - libegl1
+  - libfontconfig1
+  - libgl1
+  - libopengl0
+  - libx11-xcb1
+  - libxcb-cursor0
+  - libxcb-icccm4
+  - libxcb-image0
+  - libxcb-keysyms1
+  - libxcb-render-util0
+  - libxcb-shape0
+  - libxcb-xinerama0
+  - libxcb-xkb1
+  - libwayland-cursor0
+  - libwayland-egl1
+  - libwayland-server0
+  - libxkbcommon0
+  - libxkbcommon-x11-0
+  stage-snaps: []
+partition: null
+partitions_contents: {}
+project_options:
+  application_name: snapcraft
+  arch_triplet: x86_64-linux-gnu
+  project_vars:
+    grade:
+      part_name: null
+      updated: false
+      value: stable
+    version:
+      part_name: null
+      updated: false
+      value: 0.1.0
+  project_vars_part_name: null
+  target_arch: amd64

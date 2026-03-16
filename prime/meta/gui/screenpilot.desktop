@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ScreenPilot
+Comment=Switch display modes quickly
+Exec=screenpilot
+Icon=${SNAP}/meta/gui/screenpilot.svg
+Terminal=false
+Categories=Utility;Settings;
+
